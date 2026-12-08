@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b35">
+  <title>Stack Balance</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Stack Balance home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>STACK<span class="wordmark-light"> / BALANCE</span></span>
+      </a>
+      <button class="restart-button" id="restart-button" type="button" aria-label="Restart game" title="Restart game">
+        <span aria-hidden="true">↻</span><span class="restart-label">Restart</span>
+      </button>
+    </header>
+
+    <section class="scorebar" aria-label="Game statistics">
+      <div class="stat"><span class="stat-label">SCORE</span><strong id="score-value">0000</strong></div>
+      <div class="stat"><span class="stat-label">TIME</span><strong id="time-value">00:00</strong></div>
+      <div class="stat level-stat"><span class="stat-label">LEVEL</span><strong id="level-value">01 <span>STARTER</span></strong></div>
+      <div class="progress-wrap" aria-label="Blocks placed">
+        <span class="stat-label">STACK</span>
+        <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="play-area" aria-label="Stack Balance game">
+      <canvas id="game-canvas" aria-label="Game board. Move the active block and drop it onto the stack."></canvas>
+      <div class="wind-indicator" id="wind-indicator" aria-live="polite" hidden>
+        <span class="wind-arrow" aria-hidden="true">←</span><span id="wind-label">WIND IN 5</span>
+      </div>
+      <div class="overlay" id="overlay">
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-kicker" id="dialog-kicker">A LITTLE GAME OF GRAVITY</div>
+          <h1 id="dialog-title">Stack<br><em>Balance</em></h1>
+          <p id="dialog-copy">Build a tower that can stand on its own. Line up each block, then let it drop.</p>
+          <p class="dialog-hint" id="dialog-hint">Move with ← → or A / D. Press Space, click, or tap DROP to place.</p>
+          <button class="primary-button" id="dialog-button" type="button"><span>Start stacking</span><span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div class="control-tip"><span class="keycap">←</span><span class="keycap">→</span><span>MOVE</span></div>
+      <button class="drop-button" id="drop-button" type="button"><span class="drop-icon" aria-hidden="true">↓</span> DROP BLOCK <span class="space-key">SPACE</span></button>
+      <div class="control-tip touch-tip"><span>DRAG TO POSITION</span><span class="tip-dot">·</span><span>TAP TO DROP</span></div>
+    </footer>
+    <p class="sr-only" id="game-announcement" aria-live="polite"></p>
+  </main>
+</body>
+</html>

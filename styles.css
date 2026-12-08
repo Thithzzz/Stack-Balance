@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #183b35;
+  --muted: #52716a;
+  --paper: #eff5e9;
+  --line: #c1d6c9;
+  --coral: #e85f43;
+  --yellow: #f5c64d;
+  --mono: 'DM Mono', 'Courier New', monospace;
+  --display: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#8eafa0 0.65px, transparent 0.65px);
+  background-size: 15px 15px;
+  font-family: var(--display);
+}
+
+button, a { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+.game-shell {
+  width: min(1120px, 100%);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 440px;
+  margin: 0 auto;
+  padding: 0 34px;
+  display: grid;
+  grid-template-rows: 72px 76px minmax(0, 1fr) 82px;
+}
+
+.topbar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.wordmark { display: inline-flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.wordmark-light { color: var(--muted); font-weight: 500; }
+.mark { width: 27px; height: 26px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; transform: skewY(-8deg); }
+.mark i { display: block; height: 7px; border: 1.5px solid var(--ink); background: var(--yellow); }
+.mark i:nth-child(1) { width: 18px; margin-left: 4px; background: var(--coral); }
+.mark i:nth-child(2) { width: 24px; margin-left: 1px; }
+.mark i:nth-child(3) { width: 27px; background: #8fc7af; }
+.restart-button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
+.restart-button:hover { border-color: var(--ink); background: #e2eee3; }
+.restart-button > span:first-child { font-size: 18px; line-height: 1; }
+
+.scorebar { display: flex; align-items: center; gap: clamp(22px, 5vw, 68px); border-bottom: 1px solid var(--line); }
+.stat { min-width: 62px; display: flex; flex-direction: column; gap: 3px; }
+.stat-label { color: var(--muted); font: 10px var(--mono); letter-spacing: 1px; }
+.stat strong { font: 500 20px var(--mono); font-variant-numeric: tabular-nums; }
+.level-stat strong { display: flex; align-items: baseline; gap: 9px; }
+.level-stat strong span { color: var(--muted); font: 10px var(--mono); letter-spacing: .5px; }
+.progress-wrap { margin-left: auto; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.progress-dots { display: flex; gap: 5px; }
+.progress-dot { width: 9px; height: 9px; border: 1px solid #79988a; transform: rotate(45deg); }
+.progress-dot.filled { border-color: var(--coral); background: var(--coral); }
+
+.play-area { position: relative; min-height: 0; overflow: hidden; border-bottom: 1px solid var(--line); background: #d7eee2; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.wind-indicator { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #b45b43; background: #fff0d9; color: #85402f; font: 10px var(--mono); letter-spacing: .5px; }
+.wind-indicator[hidden] { display: none; }
+.wind-arrow { font-size: 19px; line-height: 10px; }
+
+.overlay { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 18px; background: rgb(24 59 53 / 13%); backdrop-filter: blur(2px); }
+.overlay[hidden] { display: none; }
+.dialog { width: min(420px, 100%); padding: clamp(24px, 4vw, 38px); border: 1px solid var(--ink); background: var(--paper); box-shadow: 7px 7px 0 rgb(24 59 53 / 20%); animation: arrive .24s ease-out both; }
+.dialog-kicker { color: var(--coral); font: 10px var(--mono); letter-spacing: 1.25px; }
+.dialog h1 { margin: 14px 0 12px; font-size: clamp(40px, 7vw, 62px); line-height: .91; letter-spacing: 0; }
+.dialog h1 em { color: var(--coral); font-style: normal; }
+.dialog p { max-width: 330px; margin: 0; color: #35564d; font-size: 15px; line-height: 1.55; }
+.dialog .dialog-hint { margin-top: 13px; color: var(--muted); font-size: 12px; }
+.primary-button { width: 100%; min-height: 48px; margin-top: 24px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink); color: #f5f4e7; font-weight: 600; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.primary-button:hover { background: var(--yellow); color: var(--ink); }
+.primary-button span:last-child { font-size: 20px; }
+
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.control-tip { display: flex; align-items: center; gap: 5px; color: var(--muted); font: 10px var(--mono); letter-spacing: .4px; }
+.keycap, .space-key { display: inline-grid; place-items: center; height: 23px; min-width: 23px; padding: 0 5px; border: 1px solid #a6c0b1; border-bottom-width: 2px; border-radius: 3px; color: var(--ink); font: 12px var(--mono); }
+.drop-button { min-height: 46px; min-width: 192px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--coral); border-radius: 3px; background: var(--coral); color: white; font-size: 12px; font-weight: 700; letter-spacing: .6px; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.drop-button:hover { background: #cf4e36; transform: translateY(-1px); }
+.drop-button:active { transform: translateY(1px); }
+.drop-icon { font-size: 17px; }
+.space-key { height: 20px; min-width: 43px; border-color: rgb(255 255 255 / 55%); border-bottom-width: 1px; color: white; font-size: 9px; }
+.tip-dot { color: var(--coral); font-size: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 620px) {
+  .game-shell { padding: 0 16px; grid-template-rows: 60px 67px minmax(0, 1fr) 72px; }
+  .wordmark { gap: 8px; font-size: 13px; }
+  .mark { transform: scale(.88) skewY(-8deg); transform-origin: left center; margin-right: -3px; }
+  .scorebar { gap: clamp(15px, 5vw, 28px); }
+  .stat strong { font-size: 17px; }
+  .stat-label { font-size: 9px; }
+  .level-stat strong { gap: 5px; }
+  .level-stat strong span { font-size: 8px; }
+  .progress-dot { width: 7px; height: 7px; }
+  .controls { gap: 6px; }
+  .control-tip { font-size: 8px; gap: 3px; }
+  .keycap { min-width: 20px; height: 21px; }
+  .drop-button { min-width: 144px; min-height: 44px; padding: 0 9px; gap: 6px; font-size: 10px; }
+  .space-key { display: none; }
+  .touch-tip { flex-direction: column; align-items: flex-end; gap: 1px; font-size: 7px; }
+  .tip-dot { display: none; }
+  .dialog { padding: 24px; }
+}
+
+@media (max-height: 560px) and (min-width: 621px) {
+  .game-shell { grid-template-rows: 56px 62px minmax(0, 1fr) 64px; }
+  .dialog { padding: 20px 28px; }
+  .dialog h1 { margin: 8px 0; font-size: 46px; }
+  .dialog p { font-size: 13px; }
+  .primary-button { min-height: 40px; margin-top: 14px; }
+}
+
+@media (max-height: 480px) and (max-width: 620px) {
+  .game-shell { min-height: 0; padding: 0 12px; grid-template-rows: 44px 54px minmax(140px, 1fr) 56px; }
+  .scorebar { gap: 16px; }
+  .controls { gap: 5px; }
+  .control-tip { font-size: 7px; }
+  .drop-button { min-height: 40px; }
+  .dialog { max-height: calc(100% - 12px); overflow-y: auto; padding: 16px 20px; }
+  .dialog h1 { margin: 7px 0; font-size: 38px; }
+  .dialog p { font-size: 12px; }
+  .dialog .dialog-hint { margin-top: 6px; }
+  .primary-button { min-height: 38px; margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
