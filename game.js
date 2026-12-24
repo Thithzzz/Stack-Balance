@@ -400,6 +400,7 @@
   }
 
   function updateHud() {
+    dropButton.disabled = state.phase !== 'playing';
     scoreOutput.textContent = String(state.score).padStart(4, '0');
     const levelInfo = levels[state.level];
     levelOutput.innerHTML = `${String(state.level).padStart(2, '0')} <span>${levelInfo.name}</span>`;
