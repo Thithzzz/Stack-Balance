@@ -630,6 +630,7 @@
       else if (state.phase === 'title') startLevelOne();
       return;
     }
+    if (event.repeat) return;
     if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') {
       event.preventDefault();
       moveActive(-18);
