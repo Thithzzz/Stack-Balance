@@ -418,6 +418,7 @@
   }
 
   function announce(message) {
+    if (!message) return;
     announcement.textContent = message;
   }
 
