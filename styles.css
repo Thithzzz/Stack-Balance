@@ -93,6 +93,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .drop-button { min-height: 46px; min-width: 192px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--coral); border-radius: 3px; background: var(--coral); color: white; font-size: 12px; font-weight: 700; letter-spacing: .6px; cursor: pointer; transition: background .15s ease, transform .15s ease; }
 .drop-button:hover { background: #cf4e36; transform: translateY(-1px); }
 .drop-button:active { transform: translateY(1px); }
+.drop-button:disabled { cursor: not-allowed; opacity: 0.55; transform: none; }
 .drop-icon { font-size: 17px; }
 .space-key { height: 20px; min-width: 43px; border-color: rgb(255 255 255 / 55%); border-bottom-width: 1px; color: white; font-size: 9px; }
 .tip-dot { color: var(--coral); font-size: 16px; }
