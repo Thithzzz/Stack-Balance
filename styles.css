@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
+  accent-color: #e85f43;
   color-scheme: light;
   --ink: #183b35;
   --muted: #52716a;
