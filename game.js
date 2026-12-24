@@ -656,7 +656,11 @@
     requestAnimationFrame(frame);
   }
 
-  new ResizeObserver(resizeCanvas).observe(canvas);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resizeCanvas).observe(canvas);
+  } else {
+    window.addEventListener('resize', resizeCanvas);
+  }
   resizeCanvas();
   updateHud();
   showTitle();
