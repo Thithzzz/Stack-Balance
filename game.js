@@ -17,6 +17,7 @@
   const restartButton = document.querySelector('#restart-button');
   const windIndicator = document.querySelector('#wind-indicator');
   const windLabel = document.querySelector('#wind-label');
+  const windArrow = document.querySelector('.wind-arrow');
   const announcement = document.querySelector('#game-announcement');
   const saveKey = 'stack-balance-save-v1';
 
