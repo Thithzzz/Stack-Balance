@@ -66,7 +66,7 @@
     windUntil: 0
   };
 
-  const blockColors = ['#f5c64d', '#e85f43', '#83bfa3', '#f29b55', '#6f9da0', '#e4a6a0'];
+  const BLOCK_COLORS = ['#f5c64d', '#e85f43', '#83bfa3', '#f29b55', '#6f9da0', '#e4a6a0'];
 
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
