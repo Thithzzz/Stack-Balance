@@ -21,6 +21,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow: hidden;
+  color-scheme: light;
   color: var(--ink);
   background-color: var(--paper);
   background-image: radial-gradient(#8eafa0 0.65px, transparent 0.65px);
