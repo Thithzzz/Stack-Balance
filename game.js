@@ -613,6 +613,7 @@
   });
 
   canvas.addEventListener('pointermove', (event) => {
+    event.preventDefault();
     if (!state.pointerDown || !state.active) return;
     const point = pointToCanvas(event);
     state.active.x = clamp(point.x, state.active.width / 2, state.viewport.width - state.active.width / 2);
