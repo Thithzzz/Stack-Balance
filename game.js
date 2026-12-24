@@ -601,6 +601,7 @@
     if (state.phase !== 'playing' || !state.active) return;
     state.pointerDown = true;
     canvas.setPointerCapture(event.pointerId);
+    event.preventDefault();
     const point = pointToCanvas(event);
     if (point.y < state.active.y + state.active.height + 30) {
       state.active.x = clamp(point.x, state.active.width / 2, state.viewport.width - state.active.width / 2);
