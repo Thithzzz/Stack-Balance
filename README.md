@@ -10,6 +10,7 @@ Open `index.html` in a modern browser. No installation or build step is needed.
 
 - Move the active block with the left/right arrow keys or A/D.
 - Press Space, click or tap the **Drop Block** button to place it.
+- Press R or use the Restart button to begin a fresh run.
 - On touch screens, drag in the canvas to position a block and tap **Drop Block** to place it.
 - Use **Restart** at any time to start over.
 
