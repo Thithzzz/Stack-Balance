@@ -12,6 +12,7 @@ Open `index.html` in a modern browser. No installation or build step is needed.
 - Press Space, click or tap the **Drop Block** button to place it.
 - Press R or use the Restart button to begin a fresh run.
 - On touch screens, drag in the canvas to position a block and tap **Drop Block** to place it.
+- The game exposes named controls and status updates for assistive technology.
 - Use **Restart** at any time to start over.
 
 ## Saved progress
