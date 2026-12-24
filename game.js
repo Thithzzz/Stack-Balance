@@ -432,7 +432,7 @@
       state.active.x += state.windDirection * 44 * delta;
       state.active.x = clamp(state.active.x, state.active.width / 2, state.viewport.width - state.active.width / 2);
       windLabel.textContent = state.windDirection < 0 ? 'GUST PUSHING LEFT' : 'GUST PUSHING RIGHT';
-      document.querySelector('.wind-arrow').textContent = state.windDirection < 0 ? '←' : '→';
+      windArrow.textContent = state.windDirection < 0 ? '←' : '→';
     } else {
       windLabel.textContent = `WIND IN ${Math.max(1, Math.ceil((state.windAt - now) / 1000))}`;
       document.querySelector('.wind-arrow').textContent = '←';
