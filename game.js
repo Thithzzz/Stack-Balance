@@ -435,7 +435,7 @@
       windArrow.textContent = state.windDirection < 0 ? '←' : '→';
     } else {
       windLabel.textContent = `WIND IN ${Math.max(1, Math.ceil((state.windAt - now) / 1000))}`;
-      document.querySelector('.wind-arrow').textContent = '←';
+      windArrow.textContent = '←';
     }
   }
 
