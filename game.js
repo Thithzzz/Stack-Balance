@@ -624,6 +624,11 @@
   restartButton.addEventListener('click', resetGame);
 
   window.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'r' && !event.repeat) {
+      event.preventDefault();
+      resetGame();
+      return;
+    }
     if (event.code === 'Space') {
       event.preventDefault();
       if (state.phase === 'playing') startDrop();
