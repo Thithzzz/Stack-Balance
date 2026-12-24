@@ -28,6 +28,7 @@ body {
 }
 
 button, a { font: inherit; }
+::selection { background: #f5c64d; color: #183b35; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 
