@@ -556,7 +556,7 @@
     const left = x - width / 2;
     const topLeft = left + slant;
     const topRight = left + width - slant * 0.4;
-    const shade = blockColors[index % blockColors.length];
+    const shade = BLOCK_COLORS[index % BLOCK_COLORS.length];
     ctx.save();
     ctx.fillStyle = 'rgba(24, 59, 53, .15)';
     ctx.beginPath();
